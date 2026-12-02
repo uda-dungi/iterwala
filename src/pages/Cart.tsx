@@ -9,14 +9,14 @@ import { toast } from "sonner";
 import { site } from "@/config/site";
 import { computeCoupon, normalizeCode, WELCOME_CODE, WELCOME_PERCENT } from "@/lib/coupons";
 import { SALE_NAME } from "@/lib/offers";
-import { FreeGiftLine } from "@/components/shop/FreeGiftLine";
+import { ChristmasGiftPicker } from "@/components/shop/ChristmasGiftPicker";
 
 export default function Cart() {
-  const { cart, updateQty, removeFromCart, subtotal, offerDiscount, offers, offerNudge, coupon, setCoupon, couponDiscount, couponResult, freeGift } = useShop();
+  const { cart, updateQty, removeFromCart, subtotal, offerDiscount, offers, offerNudge, coupon, setCoupon, couponDiscount, couponResult, giftCharge } = useShop();
   const [entry, setEntry] = useState(coupon);
   const discountedSubtotal = Math.max(0, subtotal - offerDiscount);
   const shipping = 0; // Free shipping on all orders.
-  const total = Math.max(0, discountedSubtotal - couponDiscount + shipping);
+  const total = Math.max(0, discountedSubtotal - couponDiscount) + giftCharge + shipping;
 
   // The code is held in the shop store (not local state) so it reaches checkout; the
   // discount shown here is optimistic, and /api/checkout/initiate re-validates the
@@ -84,7 +84,7 @@ export default function Cart() {
               </div>
             </div>
           ))}
-          {freeGift && <FreeGiftLine product={freeGift} />}
+          <ChristmasGiftPicker />
         </div>
 
         <aside className="luxury-card p-5 sm:p-8 h-fit lg:sticky lg:top-32 space-y-4 sm:space-y-5">
@@ -97,6 +97,7 @@ export default function Cart() {
                 <span>− {formatINR(o.amount)}</span>
               </div>
             ))}
+            {giftCharge > 0 && <Row label="Christmas gift" v={formatINR(giftCharge)} />}
             <Row label="Shipping" v={shipping === 0 ? "Free" : formatINR(shipping)} />
             {couponDiscount > 0 && <Row label={`Coupon (${coupon})`} v={`− ${formatINR(couponDiscount)}`} className="text-primary" />}
           </div>

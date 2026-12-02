@@ -5,11 +5,11 @@ import { useShop, formatINR } from "@/store/shop";
 import { priceFor, imageFor } from "@/data/products";
 import { Button } from "@/components/ui/button";
 import { SALE_NAME } from "@/lib/offers";
-import { FreeGiftLine } from "@/components/shop/FreeGiftLine";
+import { ChristmasGiftPicker } from "@/components/shop/ChristmasGiftPicker";
 
 export function CartDrawer() {
-  const { cart, cartOpen, setCartOpen, removeFromCart, updateQty, subtotal, offerDiscount, offerNudge, freeGift } = useShop();
-  const total = Math.max(0, subtotal - offerDiscount);
+  const { cart, cartOpen, setCartOpen, removeFromCart, updateQty, subtotal, offerDiscount, offerNudge, giftCharge } = useShop();
+  const total = Math.max(0, subtotal - offerDiscount) + giftCharge;
   return (
     <AnimatePresence>
       {cartOpen && (
@@ -62,7 +62,7 @@ export function CartDrawer() {
                   </div>
                 </motion.div>
               ))}
-              {freeGift && <FreeGiftLine product={freeGift} compact />}
+              {cart.length > 0 && <ChristmasGiftPicker compact />}
             </div>
 
             {cart.length > 0 && (
@@ -79,7 +79,7 @@ export function CartDrawer() {
                   </div>
                 )}
                 <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">{offerDiscount > 0 ? "Total" : "Subtotal"}</span>
+                  <span className="text-muted-foreground">{offerDiscount > 0 || giftCharge > 0 ? "Total" : "Subtotal"}</span>
                   <span className="font-serif text-xl text-gold">{formatINR(total)}</span>
                 </div>
                 <p className="text-xs text-muted-foreground">Shipping and taxes calculated at checkout.</p>

@@ -2,7 +2,7 @@ import { generatePayuHash, generateTxnId, getPayuMode, isPayuConfigured, PAYU_AC
 import { ensureCustomerAccount, getSupabaseAdmin, isSupabaseAdminConfigured } from "../_lib/supabaseAdmin.js";
 import { priceForServerAsync, FREE_SHIPPING_THRESHOLD, SHIPPING_FEE, GIFT_WRAP_FEE } from "../_lib/priceSource.js";
 import { computeOffers } from "../_lib/offers.js";
-import { freeGiftLine, isFreeGiftExcluded } from "../_lib/freeGift.js";
+import { christmasGiftLine } from "../_lib/christmasGift.js";
 import { extractRequestSignals } from "../_lib/metaCapi.js";
 import { computeCoupon, hasPreviousPaidOrder } from "../_lib/coupons.js";
 
@@ -81,11 +81,13 @@ export default async function handler(req: any, res: any) {
     const discountedSubtotal = Math.max(0, subtotal - discount);
     const shipping = discountedSubtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
     const gift = Boolean(amounts?.gift);
-    // Diwali free 10ml attar — re-qualified here, recorded on the order at ₹0.
-    const giftLines = offerLines.filter((l) => !isFreeGiftExcluded(l.id));
-    const giftBase = Math.max(0, giftLines.reduce((s, l) => s + l.unitPrice * l.qty, 0) - computeOffers(giftLines).discount);
-    const giftLine = freeGiftLine(body?.freeGift?.id, body?.freeGift?.name, giftBase);
+    // Christmas Offer — the shopper's ₹1 gift, re-qualified against the server's own
+    // discounted subtotal and priced here. It counts as merchandise: it's added to the
+    // stored subtotal and the charged total so the invoice and Shiprocket line sums agree.
+    const giftLine = christmasGiftLine(body?.christmasGift, body?.christmasGift?.name, discountedSubtotal);
     const orderItems = giftLine ? [...items, giftLine] : items;
+    const giftCharge = giftLine ? giftLine.price : 0;
+    subtotal += giftCharge;
 
     // Promo code — recomputed and re-authorised here, never taken from the request. This
     // is the only place that can enforce "first order only": it needs a database lookup,
@@ -99,7 +101,7 @@ export default async function handler(req: any, res: any) {
       if (!usedAlready) couponDiscount = couponCheck.discount;
     }
 
-    const total = Math.max(0, discountedSubtotal - couponDiscount) + shipping + (gift ? GIFT_WRAP_FEE : 0);
+    const total = Math.max(0, discountedSubtotal - couponDiscount) + giftCharge + shipping + (gift ? GIFT_WRAP_FEE : 0);
 
     if (!total || total <= 0) {
       res.status(400).json({ error: "Invalid order total." });

@@ -11,7 +11,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
 import { site } from "@/config/site";
 import { SALE_NAME } from "@/lib/offers";
-import { FreeGiftLine } from "@/components/shop/FreeGiftLine";
+import { ChristmasGiftPicker } from "@/components/shop/ChristmasGiftPicker";
 import { computeCoupon, normalizeCode, WELCOME_CODE, WELCOME_PERCENT } from "@/lib/coupons";
 
 const GIFT_FEE = 49;
@@ -32,7 +32,7 @@ const emptyForm: FormState = {
 
 export default function Checkout() {
   const navigate = useNavigate();
-  const { cart, subtotal, offerDiscount, offers, clearCart, coupon, setCoupon, couponDiscount, freeGift } = useShop();
+  const { cart, subtotal, offerDiscount, offers, clearCart, coupon, setCoupon, couponDiscount, christmasGift, giftCharge } = useShop();
   // Prefill from any identity we already know (signed in, earlier order, newsletter signup) so
   // InitiateCheckout — which fires on mount — already carries hashed email/phone for Meta.
   const [form, setForm] = useState<FormState>(() => {
@@ -59,7 +59,7 @@ export default function Checkout() {
   // figure from the store, and never let the shopper reach PayU on a stale number.
   const [couponBlocked, setCouponBlocked] = useState<string | null>(null);
   const appliedCoupon = couponBlocked ? 0 : couponDiscount;
-  const total = Math.max(0, discountedSubtotal - appliedCoupon) + shipping + (gift ? GIFT_FEE : 0);
+  const total = Math.max(0, discountedSubtotal - appliedCoupon) + giftCharge + shipping + (gift ? GIFT_FEE : 0);
   // Only the Cash on Delivery button's own total includes this — the shared Order
   // Summary total above stays what PayU actually charges.
   const codTotal = total + COD_FEE;
@@ -156,7 +156,7 @@ export default function Checkout() {
         // Sent for the server to re-validate; it recomputes the discount itself and never
         // trusts the figure shown here.
         coupon,
-        freeGift: freeGift ? { id: freeGift.id, name: freeGift.name } : null,
+        christmasGift: christmasGift ? { id: christmasGift.product.id, volume: christmasGift.volume, name: christmasGift.product.name } : null,
         // Stored with the order so the Purchase event — sent later from PayU's
         // server-to-server callback, which sees none of this browser — still reports the
         // real shopper to Meta.
@@ -255,7 +255,7 @@ export default function Checkout() {
         items: cart.map(({ product, qty, volume }) => ({ id: product.id, volume, name: `${product.name} (${volume})`, price: priceFor(product, volume).price, qty })),
         amounts: { subtotal, shipping, gift, total },
         coupon,
-        freeGift: freeGift ? { id: freeGift.id, name: freeGift.name } : null,
+        christmasGift: christmasGift ? { id: christmasGift.product.id, volume: christmasGift.volume, name: christmasGift.product.name } : null,
         ...getPixelSignals(),
       };
 
@@ -396,7 +396,7 @@ export default function Checkout() {
                 <span className="text-gold">{formatINR(priceFor(product, volume).price * qty)}</span>
               </div>
             ))}
-            {freeGift && <FreeGiftLine product={freeGift} compact />}
+            <ChristmasGiftPicker compact />
           </div>
           {/* Gift packaging */}
           <label className="flex items-start gap-3 border border-border rounded-sm p-4 cursor-pointer hover:border-primary/50">
@@ -438,6 +438,7 @@ export default function Checkout() {
                 <span>− {formatINR(appliedCoupon)}</span>
               </div>
             )}
+            {giftCharge > 0 && <Row label="Christmas gift" v={formatINR(giftCharge)} />}
             <Row label="Shipping" v={shipping === 0 ? "Free" : formatINR(shipping)} />
             {gift && <Row label="Gift wrapping" v={formatINR(GIFT_FEE)} />}
             <div className="flex justify-between font-serif text-xl text-ivory pt-2 border-t border-border">

@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, ReactNode } from "react";
 import { Product, products, priceFor, listingVolume } from "@/data/products";
-import { qualifiesForFreeGift, pickFreeGiftId, isFreeGiftExcluded } from "@/lib/freeGift";
+import { qualifiesForXmasGift, isValidGiftChoice, XMAS_GIFT_PRICE, XMAS_GIFT_MIN_ORDER, GiftChoice } from "@/lib/christmasGift";
 import { computeOffers, offerNudge, OfferLine } from "@/lib/offers";
 import { clearReservation } from "@/lib/cartReservation";
 import { computeCoupon, CouponResult } from "@/lib/coupons";
@@ -28,8 +28,16 @@ type Ctx = {
   /** Copy nudging the shopper to complete/extend an offer, or null. */
   offerNudge: string | null;
   itemCount: number;
-  /** Diwali free 10ml attar, present while the discounted subtotal is at/above the minimum. Not a cart line — never priced or editable. */
-  freeGift: Product | null;
+  /** Christmas Offer: true while the cart (after automatic offers) is at/above the minimum. */
+  giftEligible: boolean;
+  /** Rupees still needed to unlock the gift (0 once eligible or with an empty cart). */
+  giftShortfall: number;
+  /** The shopper's chosen ₹1 gift — only set while eligible. Not a cart line: it has no
+   *  quantity control, and checkout sends it separately for the server to price. */
+  christmasGift: { product: Product; volume: string } | null;
+  /** XMAS_GIFT_PRICE while a gift is chosen and eligible, else 0 — add it to the total. */
+  giftCharge: number;
+  chooseGift: (choice: GiftChoice | null) => void;
   /** Promo code the shopper entered (kept here so it survives cart → checkout). */
   coupon: string;
   setCoupon: (code: string) => void;
@@ -95,6 +103,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
   const clearCart = () => {
     clearReservation();
     setCoupon("");
+    setGiftChoice(null);
     setCart([]);
   };
   const toggleWishlist = (id: string) =>
@@ -121,29 +130,27 @@ export function ShopProvider({ children }: { children: ReactNode }) {
   // Optimistic: the server still has the last word (first-order-only can't be checked here).
   const couponDiscount = couponResult.valid ? couponResult.discount : 0;
 
-  // Free gift: picked at random the moment the cart qualifies, kept stable (and across
-  // reloads) while it still does, and dropped as soon as it falls back under the minimum.
-  const [giftId, setGiftId] = useState<string | null>(() => {
-    try { return localStorage.getItem("itr_gift"); } catch { return null; }
+  // Christmas Offer: the shopper picks the gift. The choice is remembered (and survives a
+  // reload) even if the cart dips under the minimum, so it comes back by itself when they
+  // add something — but it's only applied, shown and charged while the cart qualifies.
+  const [giftChoice, setGiftChoice] = useState<GiftChoice | null>(() => {
+    try {
+      const c = JSON.parse(localStorage.getItem("itr_xmas_gift") || "null");
+      return isValidGiftChoice(c) ? c : null;
+    } catch { return null; }
   });
-  // Gift Sets / Divine Series are left out: only the rest of the cart counts toward the minimum.
-  const giftBase = useMemo(() => {
-    const lines = cart.filter(i => !isFreeGiftExcluded(i.product.id))
-      .map(i => ({ id: i.product.id, qty: i.qty, unitPrice: priceFor(i.product, i.volume).price }));
-    return Math.max(0, lines.reduce((s, l) => s + l.unitPrice * l.qty, 0) - computeOffers(lines).discount);
-  }, [cart]);
-  const giftEligible = cart.length > 0 && qualifiesForFreeGift(giftBase);
   useEffect(() => {
-    if (giftEligible && !giftId) setGiftId(pickFreeGiftId());
-    else if (!giftEligible && giftId) setGiftId(null);
-  }, [giftEligible, giftId]);
-  useEffect(() => {
-    try { giftId ? localStorage.setItem("itr_gift", giftId) : localStorage.removeItem("itr_gift"); } catch { /* storage unavailable */ }
-  }, [giftId]);
-  const freeGift = giftEligible && giftId ? productById(giftId) ?? null : null;
+    try { giftChoice ? localStorage.setItem("itr_xmas_gift", JSON.stringify(giftChoice)) : localStorage.removeItem("itr_xmas_gift"); } catch { /* storage unavailable */ }
+  }, [giftChoice]);
+  const chooseGift = (choice: GiftChoice | null) => setGiftChoice(isValidGiftChoice(choice) ? { id: choice.id, volume: choice.volume } : null);
+  const giftEligible = cart.length > 0 && qualifiesForXmasGift(discountedSubtotal);
+  const giftShortfall = cart.length > 0 && !giftEligible ? Math.max(0, XMAS_GIFT_MIN_ORDER - discountedSubtotal) : 0;
+  const giftProduct = giftEligible && giftChoice ? productById(giftChoice.id) ?? null : null;
+  const christmasGift = giftProduct && giftChoice ? { product: giftProduct, volume: giftChoice.volume } : null;
+  const giftCharge = christmasGift ? XMAS_GIFT_PRICE : 0;
 
   return (
-    <ShopCtx.Provider value={{ cart, wishlist, cartOpen, setCartOpen, addToCart, removeFromCart, updateQty, clearCart, toggleWishlist, subtotal, offerDiscount: offerState.discount, offers: offerState.offers, offerNudge: offerState.nudge, itemCount, freeGift, coupon, setCoupon, couponDiscount, couponResult }}>
+    <ShopCtx.Provider value={{ cart, wishlist, cartOpen, setCartOpen, addToCart, removeFromCart, updateQty, clearCart, toggleWishlist, subtotal, offerDiscount: offerState.discount, offers: offerState.offers, offerNudge: offerState.nudge, itemCount, giftEligible, giftShortfall, christmasGift, giftCharge, chooseGift, coupon, setCoupon, couponDiscount, couponResult }}>
       {children}
     </ShopCtx.Provider>
   );
