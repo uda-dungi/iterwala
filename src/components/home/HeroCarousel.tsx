@@ -18,8 +18,12 @@ import bannerCollectorsPc from "@/assets/brand/banner-collectors-pc.jpg";
 import bannerGiftSetPc from "@/assets/brand/banner-giftset-pc.jpg";
 import bannerCollectorsMobile from "@/assets/brand/banner-collectors-mobile.jpg";
 import bannerGiftSetMobile from "@/assets/brand/banner-giftset-mobile.jpg";
-import bannerChristmasPc from "@/assets/brand/banner-christmas-pc.jpg";
-import bannerChristmasMobile from "@/assets/brand/banner-christmas-mobile.jpg";
+// Dec 2026: the live Christmas offer (gift for ₹1 above ₹600) replaces the "Coming Soon"
+// teaser (banner-christmas-pc/-mobile.jpg, kept in the repo), plus a Winter Specials pair.
+import bannerChristmasPc from "@/assets/brand/banner-christmas-offer-pc.jpg";
+import bannerChristmasMobile from "@/assets/brand/banner-christmas-offer-mobile.jpg";
+import bannerWinterPc from "@/assets/brand/banner-winter-pc.jpg";
+import bannerWinterMobile from "@/assets/brand/banner-winter-mobile.jpg";
 
 const AUTOPLAY_MS = 5000;
 
@@ -49,12 +53,24 @@ type Slide = {
 // else (autoplay, dots, swipe, arrows) keeps working without touching the markup below.
 const christmasSlide: Slide = {
   image: bannerChristmasPc,
-  eyebrow: "Christmas Offer — Coming Soon.",
-  title: "Christmas Offer",
-  highlight: "Stay tuned for our Christmas offer",
-  copy: "Gift a fragrance that lasts long after the season. Offer coming soon.",
+  eyebrow: "Christmas Offer",
+  title: "Get a Gift for",
+  highlight: "Just ₹1",
+  copy: "On orders above ₹600 — pick any one: Car Perfume, Air Freshener or a 20ml Perfume.",
   cta: { label: "Shop Now", to: "/shop" },
 };
+
+const winterSlide: Slide = {
+  image: bannerWinterPc,
+  eyebrow: "Winter Specials",
+  title: "Warm Notes for a",
+  highlight: "Colder Season",
+  copy: "Rich, deep scents of oud, tobacco, vanilla, amber and cinnamon that stay with you all day.",
+  cta: { label: "Shop Winter Picks", to: "/shop" },
+};
+
+// Seasonal slides pinned ahead of whatever the admin's banner table holds.
+const pinnedSlides: Slide[] = [christmasSlide, winterSlide];
 
 const fallbackSlides: Slide[] = [
   // Live promo banners first, so the current offers are what loads.
@@ -102,7 +118,10 @@ const fallbackSlides: Slide[] = [
 // EDIT: add/remove entries here whenever the mobile banner set changes.
 type MobileSlide = { image: string; alt: string; cta: { label: string; to: string }; fit?: "cover" | "contain" };
 
-const christmasMobileSlide: MobileSlide = { image: bannerChristmasMobile, alt: "Christmas Offer — Coming Soon", fit: "cover", cta: { label: "Shop Now", to: "/shop" } };
+const pinnedMobileSlides: MobileSlide[] = [
+  { image: bannerChristmasMobile, alt: "Christmas Offer — on orders above ₹600 get a gift for just ₹1", fit: "cover", cta: { label: "Shop Now", to: "/shop" } },
+  { image: bannerWinterMobile, alt: "Winter Specials — Warm Notes for a Colder Season", fit: "cover", cta: { label: "Shop Winter Picks", to: "/shop" } },
+];
 
 const fallbackMobileSlides: MobileSlide[] = [
   // Shot at 9:16, exactly this carousel's aspect, so object-cover shows them edge to
@@ -123,7 +142,7 @@ export function HeroCarousel() {
   // The Christmas slide is pinned first in code. Live banners used to replace the whole list
   // once the catalogue loaded, so the slide flashed from the static first paint and vanished.
   const slides: Slide[] = banners.length
-    ? [christmasSlide, ...banners.map((b) => ({
+    ? [...pinnedSlides, ...banners.map((b) => ({
         image: b.image,
         eyebrow: b.eyebrow ?? "",
         title: b.headline ?? "",
@@ -131,7 +150,7 @@ export function HeroCarousel() {
         copy: b.subtext ?? "",
         cta: { label: b.ctaLabel ?? "Shop Now", to: b.ctaHref ?? "/shop" },
       }))]
-    : [christmasSlide, ...fallbackSlides];
+    : [...pinnedSlides, ...fallbackSlides];
 
   // Phones get their own artwork per banner, falling back to the desktop image when a
   // banner has no mobile art. The copy is baked into mobile artwork, so only the image
@@ -148,7 +167,7 @@ export function HeroCarousel() {
       fit: b.mobileFit,
       cta: { label: b.ctaLabel ?? "Shop Now", to: b.ctaHref ?? "/shop" },
     }));
-  const mobileSlides: MobileSlide[] = [christmasMobileSlide, ...(liveMobileSlides.length ? liveMobileSlides : fallbackMobileSlides)];
+  const mobileSlides: MobileSlide[] = [...pinnedMobileSlides, ...(liveMobileSlides.length ? liveMobileSlides : fallbackMobileSlides)];
 
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, duration: 28 });
   const [selected, setSelected] = useState(0);

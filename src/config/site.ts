@@ -112,7 +112,7 @@ export const TRADING_SINCE = 2020;
 
 /** Auto-sliding announcement-bar statements. */
 export const announcements = [
-  "✦ CHRISTMAS SALE COMING SOON ✦",
+  "✦ CHRISTMAS OFFER: GIFT FOR ₹1 ON ORDERS ABOVE ₹600 ✦",
   "✦ Buy Any 2 Fragrances — Get 1 FREE ✦",
   `✦ NEW HERE? GET ${WELCOME_PERCENT}% OFF WITH CODE ${WELCOME_CODE} ✦`,
   "Free Shipping",
