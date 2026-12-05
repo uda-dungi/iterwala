@@ -2,7 +2,7 @@ import { useMemo, useState, useEffect, useRef } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Filter, ShieldCheck, X } from "lucide-react";
-import { priceFor, listingVolume, DIVINE_COLLECTION_CATEGORY, DIVINE_COLLECTION_SLUGS, type Product } from "@/data/products";
+import { priceFor, listingVolume, DIVINE_COLLECTION_CATEGORY, DIVINE_COLLECTION_SLUGS, WINTER_SPECIALS_CATEGORY, WINTER_SPECIALS_SLUGS, type Product } from "@/data/products";
 import { useCatalog } from "@/store/catalog";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { Button } from "@/components/ui/button";
@@ -17,7 +17,7 @@ const genders = ["Men", "Women", "Unisex"];
 // unconditionally; if the slug list is ever emptied, the grid below says "coming soon"
 // instead of the generic "adjust your filters", which would blame the shopper.
 const categories = [
-  "Perfume", "Attar", "Gift Set", "New Launch", "Collector's Edition", DIVINE_COLLECTION_CATEGORY,
+  WINTER_SPECIALS_CATEGORY, "Perfume", "Attar", "Gift Set", "New Launch", "Collector's Edition", DIVINE_COLLECTION_CATEGORY,
   "Air Freshener", "Camphor", "Resin", "Floral Water",
 ];
 const noteList = ["Oud", "Rose", "Saffron", "Amber", "Sandalwood", "Musk", "Vanilla", "Jasmine"];
@@ -113,6 +113,7 @@ export default function Shop() {
       if (selectedCategory === "New Launch") return newLaunchSlugs.includes(p.slug);
       // Same virtual-category treatment: curated slug list, not a `category` value.
       if (selectedCategory === DIVINE_COLLECTION_CATEGORY) return DIVINE_COLLECTION_SLUGS.includes(p.slug);
+      if (selectedCategory === WINTER_SPECIALS_CATEGORY) return WINTER_SPECIALS_SLUGS.includes(p.slug);
       return p.category === selectedCategory;
     };
 
@@ -216,12 +217,28 @@ export default function Shop() {
   return (
     <div>
       {/* Page header */}
+      {/* The Winter Specials banner lands here (?category=Winter Specials), so the header
+          carries the banner's own headline instead of the generic one. */}
       <section className="container pt-8 pb-6 sm:pt-12 sm:pb-10 text-center">
-        <p className="text-[10px] tracking-[0.5em] uppercase text-primary">The Collection</p>
-        <h1 className="font-display text-3xl sm:text-4xl md:text-7xl text-ivory mt-3">Shop Fragrances</h1>
-        <p className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto mt-3 sm:mt-4">
-          Explore our complete library of perfumes, attars, and gift sets — composed for every mood and moment.
-        </p>
+        {selectedCategory === WINTER_SPECIALS_CATEGORY ? (
+          <>
+            <p className="text-[10px] tracking-[0.5em] uppercase text-primary">Winter Specials</p>
+            <h1 className="font-display text-3xl sm:text-4xl md:text-7xl text-ivory mt-3">
+              Warm Notes for a <span className="italic font-serif text-gold">Colder Season</span>
+            </h1>
+            <p className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto mt-3 sm:mt-4">
+              Rich, deep scents of oud, tobacco, vanilla, amber and cinnamon that stay with you all day.
+            </p>
+          </>
+        ) : (
+          <>
+            <p className="text-[10px] tracking-[0.5em] uppercase text-primary">The Collection</p>
+            <h1 className="font-display text-3xl sm:text-4xl md:text-7xl text-ivory mt-3">Shop Fragrances</h1>
+            <p className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto mt-3 sm:mt-4">
+              Explore our complete library of perfumes, attars, and gift sets — composed for every mood and moment.
+            </p>
+          </>
+        )}
         <div className="gold-divider w-24 mx-auto mt-4 sm:mt-6" />
       </section>
 

@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Award, Star, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCatalog } from "@/store/catalog";
+import { WINTER_SPECIALS_CATEGORY } from "@/data/products";
 import banner1 from "@/assets/brand/banner-1.jpg";
 import banner2 from "@/assets/brand/banner-2.jpg";
 import mobileBannerCelebrity from "@/assets/brand/mobile-banner-celebrity-full.jpg";
@@ -26,6 +27,9 @@ import bannerWinterPc from "@/assets/brand/banner-winter-pc.jpg";
 import bannerWinterMobile from "@/assets/brand/banner-winter-mobile.jpg";
 
 const AUTOPLAY_MS = 5000;
+
+// The Winter Specials banner opens the five bottles it shows (WINTER_SPECIALS_SLUGS).
+const WINTER_SPECIALS_HREF = `/shop?category=${encodeURIComponent(WINTER_SPECIALS_CATEGORY)}`;
 
 // Database id of the "Collector's Edition" banner row (position 2), whose stored mobile
 // image is the expired Raksha Bandhan sale art.
@@ -66,7 +70,7 @@ const winterSlide: Slide = {
   title: "Warm Notes for a",
   highlight: "Colder Season",
   copy: "Rich, deep scents of oud, tobacco, vanilla, amber and cinnamon that stay with you all day.",
-  cta: { label: "Shop Winter Picks", to: "/shop" },
+  cta: { label: "Shop Winter Picks", to: WINTER_SPECIALS_HREF },
 };
 
 // Seasonal slides pinned ahead of whatever the admin's banner table holds.
@@ -120,7 +124,7 @@ type MobileSlide = { image: string; alt: string; cta: { label: string; to: strin
 
 const pinnedMobileSlides: MobileSlide[] = [
   { image: bannerChristmasMobile, alt: "Christmas Offer — on orders above ₹600 get a gift for just ₹1", fit: "cover", cta: { label: "Shop Now", to: "/shop" } },
-  { image: bannerWinterMobile, alt: "Winter Specials — Warm Notes for a Colder Season", fit: "cover", cta: { label: "Shop Winter Picks", to: "/shop" } },
+  { image: bannerWinterMobile, alt: "Winter Specials — Warm Notes for a Colder Season", fit: "cover", cta: { label: "Shop Winter Picks", to: WINTER_SPECIALS_HREF } },
 ];
 
 const fallbackMobileSlides: MobileSlide[] = [

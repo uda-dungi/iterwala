@@ -518,6 +518,15 @@ export const DIVINE_COLLECTION_SLUGS: string[] = [
 ];
 
 /**
+ * "Winter Specials" (Dec 2026) — another VIRTUAL category, like Divine Series above: the
+ * five 100ml Eau de Parfums on the Winter Specials hero banner ("Warm Notes for a Colder
+ * Season"), in the banner's left-to-right order. The banner's CTA opens
+ * /shop?category=Winter Specials. Edit this list if the banner artwork changes.
+ */
+export const WINTER_SPECIALS_CATEGORY = "Winter Specials";
+export const WINTER_SPECIALS_SLUGS: string[] = ["touch", "impression", "wild", "aura", "poetry"];
+
+/**
  * Divine Series photography — src/assets/Divine Series/<product folder>/, filename order.
  *
  * The "Divine Series Set" shots were mis-filed as Guldasta's gallery for months (two code

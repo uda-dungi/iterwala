@@ -21,7 +21,9 @@ export type GiftGroup = { key: string; label: string; volume: string; ids: strin
 export const XMAS_GIFT_GROUPS: GiftGroup[] = [
   {
     key: "car",
-    label: "Car Perfume",
+    // The banner lists "Car Perfume" and "Air Freshener" separately; in this catalogue they
+    // are the same hanging car fresheners, so one tab carries both names.
+    label: "Car Perfume / Air Freshener",
     volume: "50ml",
     ids: [
       "h-aqua-cool-air-freshener", "h-darbar-attar-air-freshener", "h-divine-mogra-air-freshener",

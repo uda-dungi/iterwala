@@ -356,7 +356,7 @@ export default function ProductDetail() {
                 <span className="text-primary font-semibold">Christmas Offer</span> · Get a gift for{" "}
                 <span className="text-primary font-semibold">just {formatINR(XMAS_GIFT_PRICE)}</span>
                 <span className="block text-[10px] sm:text-[11px] text-muted-foreground/80">
-                  On orders of {formatINR(XMAS_GIFT_MIN_ORDER)}+ · pick a car perfume or a 20ml perfume in your cart
+                  On orders of {formatINR(XMAS_GIFT_MIN_ORDER)}+ · pick a car perfume, air freshener or 20ml perfume in your cart
                 </span>
               </p>
             </div>
