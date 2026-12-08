@@ -76,6 +76,17 @@ const LUXURY_GIFT_SLUGS = ["pack-of-4-gift-set", "discovery-set"];
 // Amazon's Choice feature — Touch at its 50ml size (per request).
 const AMAZON_PICK_SLUG = "touch";
 const AMAZON_PICK_VOLUME = "50ml";
+// Short copy for this feature only (client's wording); the product page keeps the full
+// description. Used while the pick is Touch — any other pick shows its own description.
+const AMAZON_PICK_COPY = {
+  intro: "Touch EDP is a clean, modern unisex fragrance crafted for daily wear. Whether it's the morning commute or an evening out, its fresh-floral character keeps you confidently scented all day long — up to 18 hours.",
+  notes: [
+    ["Top", "Pear, Pink Pepper"],
+    ["Heart", "White Flowers, Iris"],
+    ["Base", "Vanilla, Cashmere, Musk"],
+  ],
+  howToUse: "Spray on wrists and neck. Lightly on clothes from a distance.",
+};
 
 // The curated line-up now lives in src/data/products.ts as NEW_LAUNCH_SLUGS, shared with
 // the shop's "New Launch" category filter so the two can never drift apart.
@@ -234,7 +245,19 @@ export default function Index() {
               ))}
               <span className="text-sm text-muted-foreground ml-1">{amazonPick.rating} · {amazonPick.reviews} reviews</span>
             </div>
-            <p className="text-muted-foreground leading-relaxed mt-4 max-w-md">{amazonPick.description}</p>
+            {amazonPick.slug === AMAZON_PICK_SLUG ? (
+              <div className="text-muted-foreground leading-relaxed mt-4 max-w-md">
+                <p>{AMAZON_PICK_COPY.intro}</p>
+                <h3 className="font-serif text-lg text-ivory mt-4">Fragrance Notes</h3>
+                <ul>
+                  {AMAZON_PICK_COPY.notes.map(([label, value]) => <li key={label}>{label} — {value}</li>)}
+                </ul>
+                <h3 className="font-serif text-lg text-ivory mt-4">How to Use</h3>
+                <p>{AMAZON_PICK_COPY.howToUse}</p>
+              </div>
+            ) : (
+              <p className="text-muted-foreground leading-relaxed mt-4 max-w-md">{amazonPick.description}</p>
+            )}
             <p className="font-display text-3xl text-gold mt-5">
               {formatINR(amazonPickPrice)} <span className="text-sm text-muted-foreground font-sans">/ {AMAZON_PICK_VOLUME}</span>
             </p>
