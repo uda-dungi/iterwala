@@ -578,12 +578,14 @@ export default function ProductDetail() {
               </AccordionItem>
             )}
 
+            {content.ingredients && (
             <AccordionItem value="ingredients">
               <AccordionTrigger className="text-xs tracking-luxe uppercase text-primary hover:no-underline">Ingredients</AccordionTrigger>
               <AccordionContent className="text-muted-foreground leading-relaxed">
                 <p>{content.ingredients}</p>
               </AccordionContent>
             </AccordionItem>
+            )}
 
             <AccordionItem value="reviews">
               <AccordionTrigger className="text-xs tracking-luxe uppercase text-primary hover:no-underline">Reviews ({product.reviews})</AccordionTrigger>
@@ -875,12 +877,14 @@ function faqsFor(product: Product, vols: string[], deliveryEstimate: string): Fa
           a: `${product.name} comes in ${sizeList}. The smaller bottle is the low-risk way to live with a fragrance for a few weeks before committing; the larger one works out noticeably cheaper per ml. It is the same composition in every size — only the bottle changes.`,
         }
       : null,
-    {
-      q: isAttar ? "What is an attar, and how is it different from a perfume?" : "How is this different from an attar?",
-      a: isAttar
-        ? "An attar is a concentrated, alcohol-free fragrance oil in the Kannauj tradition. With no alcohol to flash off, it opens quietly, wears close to the skin and outlasts a spray by hours."
-        : `${product.name} is an alcohol-based spray built on premium fragrance oils. It opens brighter and projects further than an oil attar, and settles into its heart notes within the first half hour.`,
-    },
+    product.category === "Car Perfume"
+      ? null
+      : {
+        q: isAttar ? "What is an attar, and how is it different from a perfume?" : "How is this different from an attar?",
+        a: isAttar
+          ? "An attar is a concentrated, alcohol-free fragrance oil in the Kannauj tradition. With no alcohol to flash off, it opens quietly, wears close to the skin and outlasts a spray by hours."
+          : `${product.name} is an alcohol-based spray built on premium fragrance oils. It opens brighter and projects further than an oil attar, and settles into its heart notes within the first half hour.`,
+      },
     {
       q: "Is it original?",
       a: "Yes. Every bottle ships directly from Itrawala rather than through a reseller, so what reaches you is exactly what left us, sealed.",

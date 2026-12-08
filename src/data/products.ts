@@ -391,7 +391,7 @@ export type Product = {
   priceByVolume?: Record<string, { price: number; compareAt?: number }>;
   /** No product uses "New Launch" — that shop filter is virtual and keys off the
    *  `newArrival` flag below (see matchesCategory in src/pages/Shop.tsx). */
-  category: "Perfume" | "Attar" | "Gift Set" | "Collector's Edition" | "Air Freshener" | "Camphor" | "Resin" | "Floral Water";
+  category: "Perfume" | "Attar" | "Gift Set" | "Collector's Edition" | "Car Perfume" | "Air Freshener" | "Camphor" | "Resin" | "Floral Water";
   gender: "Men" | "Women" | "Unisex";
   image: string;
   gallery: string[];
@@ -2492,6 +2492,66 @@ export const products: Product[] = [
     keywords: ["Kevada Jal (Pure Floral Water)", "kewra water", "kewda jal", "kevda water", "floral water", "steam distilled floral water", "kewra", "kevda", "Itrawala"],
     rating: 4.6, reviews: 0, newArrival: true,
   },
+  {
+    id: "h-lavenderous-car-perfume", slug: "lavenderous-car-perfume", name: "Lavenderous Car Perfume", tagline: "A calming lavender scent in an elegant glass hanger with a gold cap and gold rope, made to keep your car fresh and relaxing on every drive.",
+    price: 399, category: "Car Perfume", gender: "Unisex", volume: ["1 Bottle"],
+    priceByVolume: { "1 Bottle": { price: 399 } },
+    featuredVolume: "1 Bottle",
+    image: productGallery3ImagesFor("Lavenderous Car Perfume")[0] ?? PLACEHOLDER_IMG,
+    gallery: productGallery3ImagesFor("Lavenderous Car Perfume"),
+    notes: { top: ["Lavender"], heart: [], base: [] },
+    longevity: "", projection: "",
+    occasions: [], moods: [],
+    ingredients: "",
+    description: "Lavenderous by Itrawala brings the soft, calming scent of lavender into your car. Presented in a clear square glass bottle with a gold 'Car Perfume' cap and a braided gold hanging rope, it hangs neatly from the rear-view mirror and adds a premium touch to any interior. Its relaxing lavender fragrance helps turn traffic and long drives into a calmer experience, while keeping the cabin fresh. Features: Long-lasting fragrance, keeps your car fresh, non-spill design, elegant square glass bottle with luxury finish cap and premium hanging rope, easy to hang on the rear-view mirror, travel friendly, also works for home, office or wardrobe. Lavenderous is part of Itrawala's Car Perfume range alongside Oudh and Aqua Cool, and is also available in the Pack of 3 gift set. Bring home Lavenderous from Itrawala and make every drive feel calm.",
+    keywords: ["Lavenderous", "Lavenderous Car Perfume", "lavender car perfume", "lavender car freshener", "car perfume", "car air freshener", "hanging car perfume", "car perfume hanger", "car fragrance", "glass bottle car perfume", "rear view mirror perfume", "calming car fragrance", "floral", "herbal", "fresh", "luxury car perfume", "gift for car lovers", "Itrawala"],
+    rating: 4.6, reviews: 0, newArrival: true,
+  },
+  {
+    id: "h-oudh-car-perfume", slug: "oudh-car-perfume", name: "Oudh Car Perfume", tagline: "A premium, rich oudh aroma in an amber-filled glass hanger with a gold cap and gold rope, for a warm and luxurious feel inside your car.",
+    price: 399, category: "Car Perfume", gender: "Unisex", volume: ["1 Bottle"],
+    priceByVolume: { "1 Bottle": { price: 399 } },
+    featuredVolume: "1 Bottle",
+    image: productGallery3ImagesFor("Oudh Car Perfume")[0] ?? PLACEHOLDER_IMG,
+    gallery: productGallery3ImagesFor("Oudh Car Perfume"),
+    notes: { top: ["Oudh"], heart: [], base: [] },
+    longevity: "", projection: "",
+    occasions: [], moods: [],
+    ingredients: "",
+    description: "Oudh by Itrawala brings the rich, warm character of oudh to your car. The golden fragrance sits in a clear square glass bottle with a gold 'Car Perfume' cap and a braided gold hanging rope, giving your dashboard a luxurious look. Its premium oudh aroma fills the cabin with a deep, woody warmth, ideal for those who love a bold and classic fragrance. Features: Long-lasting fragrance, keeps your car fresh, non-spill design, elegant square glass bottle with luxury finish cap and premium hanging rope, easy to hang on the rear-view mirror, travel friendly, also works for home, office or wardrobe. Oudh is part of Itrawala's Car Perfume range alongside Lavenderous and Aqua Cool, and is also available in the Pack of 3 gift set. Order Oudh from Itrawala and give every drive a touch of royalty.",
+    keywords: ["Oudh", "Oudh Car Perfume", "oud car perfume", "oudh car freshener", "oud car air freshener", "car perfume", "car air freshener", "hanging car perfume", "car perfume hanger", "car fragrance", "glass bottle car perfume", "rear view mirror perfume", "woody car fragrance", "warm", "rich", "oriental", "luxury car perfume", "gift for car lovers", "Itrawala"],
+    rating: 4.6, reviews: 0, newArrival: true,
+  },
+  {
+    id: "h-aqua-cool-car-perfume", slug: "aqua-cool-car-perfume", name: "Aqua Cool Car Perfume", tagline: "A fresh, cool aquatic scent in a sleek glass hanger with a black cap and black rope, made to keep your car feeling clean and fresh.",
+    price: 399, category: "Car Perfume", gender: "Unisex", volume: ["1 Bottle"],
+    priceByVolume: { "1 Bottle": { price: 399 } },
+    featuredVolume: "1 Bottle",
+    image: productGallery3ImagesFor("Aqua Cool Car Perfume")[0] ?? PLACEHOLDER_IMG,
+    gallery: productGallery3ImagesFor("Aqua Cool Car Perfume"),
+    notes: { top: ["Aquatic", "Fresh"], heart: [], base: [] },
+    longevity: "", projection: "",
+    occasions: [], moods: [],
+    ingredients: "",
+    description: "Aqua Cool by Itrawala brings a fresh, cool and clean feel to your car. Presented in a clear square glass bottle with a black 'Car Perfume' cap, a gold bead and a braided black hanging rope, it suits modern interiors with a sleek, stylish look. Its refreshing aquatic character keeps the cabin feeling light and fresh, perfect for daily drives and hot days. Features: Long-lasting fragrance, keeps your car fresh, non-spill design, elegant square glass bottle with luxury finish cap and premium hanging rope, easy to hang on the rear-view mirror, travel friendly, also works for home, office or wardrobe. Aqua Cool is part of Itrawala's Car Perfume range alongside Lavenderous and Oudh, and is also available in the Pack of 3 gift set. Shop Aqua Cool from Itrawala and keep every drive fresh.",
+    keywords: ["Aqua Cool", "Aqua Cool Car Perfume", "aqua car perfume", "aquatic car freshener", "fresh car perfume", "cool car fragrance", "car perfume", "car air freshener", "hanging car perfume", "car perfume hanger", "car fragrance", "glass bottle car perfume", "rear view mirror perfume", "fresh", "clean", "aquatic", "luxury car perfume", "gift for car lovers", "Itrawala"],
+    rating: 4.6, reviews: 0, newArrival: true,
+  },
+  {
+    id: "h-car-perfume-gift-set-pack-of-3", slug: "car-perfume-gift-set-pack-of-3", name: "Itrawala Premium Car Perfume Gift Set – Pack of 3 (Lavenderous, Oudh, Aqua Cool)", tagline: "All three car perfume hangers in one luxury black gift box: calming Lavenderous, rich Oudh and fresh Aqua Cool.",
+    price: 1200, category: "Car Perfume", gender: "Unisex", volume: ["Pack of 3"],
+    priceByVolume: { "Pack of 3": { price: 1200 } },
+    featuredVolume: "Pack of 3",
+    image: productGallery3ImagesFor("Car Perfume Gift Set")[0] ?? PLACEHOLDER_IMG,
+    gallery: productGallery3ImagesFor("Car Perfume Gift Set"),
+    notes: { top: [], heart: [], base: [] },
+    longevity: "", projection: "",
+    occasions: [], moods: [],
+    ingredients: "",
+    description: "The Itrawala Premium Car Perfume Gift Set brings together our three car perfume hangers in a luxury black gift box with Itrawala's gold logo. Inside you get Lavenderous with its calming lavender scent, Oudh with its premium, warm oudh aroma, and Aqua Cool with its fresh and cool character, so you can switch the mood of your car whenever you like. Each comes in a clear square glass bottle with a luxury finish cap and a premium braided hanging rope. Features: Long-lasting fragrance, keeps your car fresh, non-spill design, elegant square glass bottle with luxury finish cap and premium hanging rope, easy to hang on the rear-view mirror, travel friendly, also works for home, office or wardrobe. Packed in an elegant gift box, it makes a thoughtful gift for new car owners, birthdays, anniversaries and festive occasions. Get the Pack of 3 from Itrawala and enjoy a different fragrance for every drive.",
+    keywords: ["car perfume combo", "car perfume pack of 3", "car perfume gift set", "car perfume hanger set", "car air freshener combo", "hanging car perfume set", "Lavenderous", "Oudh", "Aqua Cool", "lavender car perfume", "oud car perfume", "aqua car perfume", "luxury car perfume", "car accessories gift", "gift for car lovers", "gift box", "gifting", "Itrawala"],
+    rating: 4.6, reviews: 0, newArrival: true,
+  },
 
 ];
 
@@ -2530,7 +2590,7 @@ export const imageFor = (p: Product, volume?: string) =>
 /** Descriptive alt text for a product image, category-aware ("Attar" for Attar
  *  products, "Perfume" for everything else — Perfume, Gift Set, Collector's Edition). */
 export const imageAltFor = (p: Product) =>
-  ["Air Freshener", "Camphor", "Resin", "Floral Water"].includes(p.category)
+  ["Car Perfume", "Air Freshener", "Camphor", "Resin", "Floral Water"].includes(p.category)
     ? `${p.name} - Itrawala`
     : `${p.name} Premium ${p.category === "Attar" ? "Attar" : "Perfume"} - Itrawala`;
 
