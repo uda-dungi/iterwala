@@ -154,5 +154,9 @@ insert into public.product_images (product_id, volume, source, storage_key, posi
 insert into public.product_images (product_id, volume, source, storage_key, position) values ('h-aqua-cool-car-perfume', NULL, 'repo', 'product-gallery-3/Aqua Cool Car Perfume/4.jpg', 3);
 insert into public.product_images (product_id, volume, source, storage_key, position) values ('h-aqua-cool-car-perfume', NULL, 'repo', 'product-gallery-3/Aqua Cool Car Perfume/5.jpg', 4);
 insert into public.product_images (product_id, volume, source, storage_key, position) values ('h-car-perfume-gift-set-pack-of-3', NULL, 'repo', 'product-gallery-3/Car Perfume Gift Set/1.jpg', 0);
+insert into public.product_images (product_id, volume, source, storage_key, position) values ('h-car-perfume-gift-set-pack-of-3', NULL, 'repo', 'product-gallery-3/Car Perfume Gift Set/2.jpg', 1);
+insert into public.product_images (product_id, volume, source, storage_key, position) values ('h-car-perfume-gift-set-pack-of-3', NULL, 'repo', 'product-gallery-3/Car Perfume Gift Set/3.jpg', 2);
+insert into public.product_images (product_id, volume, source, storage_key, position) values ('h-car-perfume-gift-set-pack-of-3', NULL, 'repo', 'product-gallery-3/Car Perfume Gift Set/4.jpg', 3);
+insert into public.product_images (product_id, volume, source, storage_key, position) values ('h-car-perfume-gift-set-pack-of-3', NULL, 'repo', 'product-gallery-3/Car Perfume Gift Set/5.jpg', 4);
 
 commit;
