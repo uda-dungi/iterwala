@@ -80,7 +80,7 @@ export function ChristmasGiftPicker({ compact = false }: { compact?: boolean }) 
       </div>
 
       {groups.length > 1 && (
-        <div className="flex gap-2" role="tablist">
+        <div className="flex flex-wrap gap-2" role="tablist">
           {groups.map((g) => (
             <button
               key={g.key}
@@ -111,7 +111,7 @@ export function ChristmasGiftPicker({ compact = false }: { compact?: boolean }) 
             >
               {selected && <Check className="absolute top-2 right-2 w-4 h-4 text-primary bg-background rounded-full p-0.5" />}
               <img src={giftImage(p, active.volume)} alt={p.name} loading="lazy" className="w-full aspect-[4/5] object-cover rounded-sm" />
-              <p className="font-serif text-sm text-ivory leading-tight mt-1 line-clamp-2">{p.name.replace(/ Eau De Parfum$/i, "").replace(/ Air Freshener$/i, "")}</p>
+              <p className="font-serif text-sm text-ivory leading-tight mt-1 line-clamp-2">{p.name.replace(/ Eau De Parfum$/i, "").replace(/ (Air Freshener|Car Perfume)$/i, "")}</p>
               {worth > 0 && <p className="text-[10px] text-muted-foreground"><span className="line-through">{formatINR(worth)}</span> <span className="text-primary">{formatINR(XMAS_GIFT_PRICE)}</span></p>}
             </button>
           );

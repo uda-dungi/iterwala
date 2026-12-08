@@ -20,10 +20,14 @@ export type GiftGroup = { key: string; label: string; volume: string; ids: strin
  *  picker automatically (and the server refuses it), so these lists can stay generous. */
 export const XMAS_GIFT_GROUPS: GiftGroup[] = [
   {
-    key: "car",
-    // The banner lists "Car Perfume" and "Air Freshener" separately; in this catalogue they
-    // are the same hanging car fresheners, so one tab carries both names.
-    label: "Car Perfume / Air Freshener",
+    key: "car-perfume",
+    label: "Car Perfume",
+    volume: "1 Bottle",
+    ids: ["h-lavenderous-car-perfume", "h-oudh-car-perfume", "h-aqua-cool-car-perfume"],
+  },
+  {
+    key: "air-freshener",
+    label: "Air Freshener",
     volume: "50ml",
     ids: [
       "h-aqua-cool-air-freshener", "h-darbar-attar-air-freshener", "h-divine-mogra-air-freshener",

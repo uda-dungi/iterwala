@@ -9,6 +9,10 @@ export const XMAS_GIFT_PRICE = 1;
 
 const XMAS_GIFT_GROUPS: { volume: string; ids: string[] }[] = [
   {
+    volume: "1 Bottle",
+    ids: ["h-lavenderous-car-perfume", "h-oudh-car-perfume", "h-aqua-cool-car-perfume"],
+  },
+  {
     volume: "50ml",
     ids: [
       "h-aqua-cool-air-freshener", "h-darbar-attar-air-freshener", "h-divine-mogra-air-freshener",
