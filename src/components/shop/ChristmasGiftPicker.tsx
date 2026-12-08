@@ -4,6 +4,13 @@ import { imageFor, priceFor } from "@/data/products";
 import { useShop, formatINR } from "@/store/shop";
 import { useCatalog } from "@/store/catalog";
 import { XMAS_GIFT_ACTIVE, XMAS_GIFT_GROUPS, XMAS_GIFT_PRICE } from "@/lib/christmasGift";
+import sukoonBottle from "@/assets/Product Gallery/Sukoon/20 ml/46.jpg";
+import type { Product } from "@/data/products";
+
+// Sukoon's usual 20ml lead photo is a text-heavy fragrance-profile card; the gift tiles
+// show a plain bottle shot like the others. Set here so live catalogue rows don't undo it.
+const giftImage = (p: Product, volume: string) =>
+  p.id === "p-sukoon" && volume === "20ml" ? sukoonBottle : imageFor(p, volume);
 
 /**
  * The Christmas Offer in the cart: a nudge below the minimum, a picker once the cart
@@ -46,7 +53,7 @@ export function ChristmasGiftPicker({ compact = false }: { compact?: boolean }) 
     const worth = priceFor(product, volume).price;
     return (
       <div className="flex gap-3 items-center rounded-sm border border-primary/40 bg-primary/10 p-3">
-        <img src={imageFor(product, volume)} alt={product.name} className={compact ? "w-14 h-16 object-cover rounded-sm" : "w-16 h-20 object-cover rounded-sm"} />
+        <img src={giftImage(product, volume)} alt={product.name} className={compact ? "w-14 h-16 object-cover rounded-sm" : "w-16 h-20 object-cover rounded-sm"} />
         <div className="flex-1 min-w-0">
           <p className="text-xs text-primary flex items-center gap-1.5"><Gift className="w-3.5 h-3.5 shrink-0" /> Christmas Gift</p>
           <p className="font-serif text-ivory truncate">{product.name} · {volume}</p>
@@ -103,7 +110,7 @@ export function ChristmasGiftPicker({ compact = false }: { compact?: boolean }) 
               className={`relative text-left rounded-sm border bg-background/40 p-1.5 transition-colors ${selected ? "border-primary" : "border-border hover:border-primary/60"}`}
             >
               {selected && <Check className="absolute top-2 right-2 w-4 h-4 text-primary bg-background rounded-full p-0.5" />}
-              <img src={imageFor(p, active.volume)} alt={p.name} loading="lazy" className="w-full aspect-[4/5] object-cover rounded-sm" />
+              <img src={giftImage(p, active.volume)} alt={p.name} loading="lazy" className="w-full aspect-[4/5] object-cover rounded-sm" />
               <p className="font-serif text-sm text-ivory leading-tight mt-1 line-clamp-2">{p.name.replace(/ Eau De Parfum$/i, "").replace(/ Air Freshener$/i, "")}</p>
               {worth > 0 && <p className="text-[10px] text-muted-foreground"><span className="line-through">{formatINR(worth)}</span> <span className="text-primary">{formatINR(XMAS_GIFT_PRICE)}</span></p>}
             </button>

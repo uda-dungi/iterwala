@@ -20,10 +20,7 @@ const XMAS_GIFT_GROUPS: { volume: string; ids: string[] }[] = [
     volume: "20ml",
     ids: [
       "p-celebrity", "p-sukoon", "p-touch", "p-white-musk", "p-temptation", "p-legend",
-      "p-choco-blast", "p-chemistry", "p-flora", "p-oud-forest", "p-srk-eau-de-parfum-100-ml",
-      "p-white-oud-eau-de-parfum-100-ml", "p-magnet-eau-de-parfum-100-ml",
-      "p-secret-crush-eau-de-parfum-100-ml", "p-gold-chandan-eau-de-parfum-100-ml",
-      "p-feelings-eau-de-parfum-100-ml",
+      "p-choco-blast", "p-chemistry", "p-flora", "p-oud-forest",
     ],
   },
 ];

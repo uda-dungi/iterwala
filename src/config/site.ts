@@ -6,7 +6,6 @@
  * real value is present, the same pattern as src/lib/supabase.ts.
  */
 
-import { WELCOME_CODE, WELCOME_PERCENT } from "@/lib/coupons";
 
 const env = import.meta.env;
 
@@ -113,11 +112,8 @@ export const TRADING_SINCE = 2020;
 /** Auto-sliding announcement-bar statements. */
 export const announcements = [
   "✦ CHRISTMAS OFFER: GIFT FOR ₹1 ON ORDERS ABOVE ₹600 ✦",
-  "✦ Buy Any 2 Fragrances — Get 1 FREE ✦",
-  `✦ NEW HERE? GET ${WELCOME_PERCENT}% OFF WITH CODE ${WELCOME_CODE} ✦`,
   "Free Shipping",
   "Amazon's Choice Products",
-  "100% Money-Back Guarantee",
   "WhatsApp Support — We reply fast",
   "✦ Cash on Delivery Now Available ✦",
 ];
