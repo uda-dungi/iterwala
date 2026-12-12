@@ -87,7 +87,7 @@ const comboSlide: Slide = {
 };
 
 // Seasonal slides pinned ahead of whatever the admin's banner table holds.
-const pinnedSlides: Slide[] = [comboSlide, christmasSlide, winterSlide];
+const pinnedSlides: Slide[] = [christmasSlide, comboSlide, winterSlide];
 
 const fallbackSlides: Slide[] = [
   // Live promo banners first, so the current offers are what loads.
@@ -136,8 +136,8 @@ const fallbackSlides: Slide[] = [
 type MobileSlide = { image: string; alt: string; cta: { label: string; to: string }; fit?: "cover" | "contain" };
 
 const pinnedMobileSlides: MobileSlide[] = [
-  { image: bannerComboMobile, alt: "Trending Combo — Two Scents, One Signature: White Oud and Jannat Firdaus attars", fit: "cover", cta: { label: "Shop Attars", to: "/shop?category=Attar" } },
   { image: bannerChristmasMobile, alt: "Christmas Offer — on orders above ₹600 get a gift for just ₹1", fit: "cover", cta: { label: "Shop Now", to: "/shop" } },
+  { image: bannerComboMobile, alt: "Trending Combo — Two Scents, One Signature: White Oud and Jannat Firdaus attars", fit: "cover", cta: { label: "Shop Attars", to: "/shop?category=Attar" } },
   { image: bannerWinterMobile, alt: "Winter Specials — Warm Notes for a Colder Season", fit: "cover", cta: { label: "Shop Winter Picks", to: WINTER_SPECIALS_HREF } },
 ];
 
