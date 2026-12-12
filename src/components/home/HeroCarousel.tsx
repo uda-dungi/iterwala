@@ -25,6 +25,10 @@ import bannerChristmasPc from "@/assets/brand/banner-christmas-offer-pc.jpg";
 import bannerChristmasMobile from "@/assets/brand/banner-christmas-offer-mobile.jpg";
 import bannerWinterPc from "@/assets/brand/banner-winter-pc.jpg";
 import bannerWinterMobile from "@/assets/brand/banner-winter-mobile.jpg";
+// Dec 2026: White Oud + Jannat Firdaus "Trending Combo" pair. The mobile art (9:16) has its
+// headline baked in; the desktop art (16:9) keeps its left side clear for the overlaid copy.
+import bannerComboPc from "@/assets/brand/banner-combo-pc.jpg";
+import bannerComboMobile from "@/assets/brand/banner-combo-mobile.jpg";
 
 const AUTOPLAY_MS = 5000;
 
@@ -73,8 +77,17 @@ const winterSlide: Slide = {
   cta: { label: "Shop Winter Picks", to: WINTER_SPECIALS_HREF },
 };
 
+const comboSlide: Slide = {
+  image: bannerComboPc,
+  eyebrow: "Trending Combo",
+  title: "Two Scents",
+  highlight: "One Signature",
+  copy: "Creamy White Oud meets heavenly Jannat Firdaus. Made to be layered.",
+  cta: { label: "Shop Attars", to: "/shop?category=Attar" },
+};
+
 // Seasonal slides pinned ahead of whatever the admin's banner table holds.
-const pinnedSlides: Slide[] = [christmasSlide, winterSlide];
+const pinnedSlides: Slide[] = [comboSlide, christmasSlide, winterSlide];
 
 const fallbackSlides: Slide[] = [
   // Live promo banners first, so the current offers are what loads.
@@ -123,6 +136,7 @@ const fallbackSlides: Slide[] = [
 type MobileSlide = { image: string; alt: string; cta: { label: string; to: string }; fit?: "cover" | "contain" };
 
 const pinnedMobileSlides: MobileSlide[] = [
+  { image: bannerComboMobile, alt: "Trending Combo — Two Scents, One Signature: White Oud and Jannat Firdaus attars", fit: "cover", cta: { label: "Shop Attars", to: "/shop?category=Attar" } },
   { image: bannerChristmasMobile, alt: "Christmas Offer — on orders above ₹600 get a gift for just ₹1", fit: "cover", cta: { label: "Shop Now", to: "/shop" } },
   { image: bannerWinterMobile, alt: "Winter Specials — Warm Notes for a Colder Season", fit: "cover", cta: { label: "Shop Winter Picks", to: WINTER_SPECIALS_HREF } },
 ];
