@@ -15,7 +15,7 @@ import mobileBannerAttar from "@/assets/brand/mobile-banner-attar-full.jpg";
 // exact aspects the two carousels below render at. The desktop pair keeps its left third
 // clear because the copy is overlaid there; the mobile pair has its headline, offer and
 // price baked into the artwork, so those slides carry no text of their own.
-import bannerCollectorsPc from "@/assets/brand/banner-collectors-pc.jpg";
+import bannerCollectorsPc from "@/assets/brand/banner-4-collectors.jpg";
 import bannerGiftSetPc from "@/assets/brand/banner-giftset-pc.jpg";
 import bannerCollectorsMobile from "@/assets/brand/banner-collectors-mobile.jpg";
 import bannerGiftSetMobile from "@/assets/brand/banner-giftset-mobile.jpg";
@@ -35,9 +35,10 @@ const AUTOPLAY_MS = 5000;
 // The Winter Specials banner opens the five bottles it shows (WINTER_SPECIALS_SLUGS).
 const WINTER_SPECIALS_HREF = `/shop?category=${encodeURIComponent(WINTER_SPECIALS_CATEGORY)}`;
 
-// Database id of the "Collector's Edition" banner row (position 2), whose stored mobile
-// image is the expired Raksha Bandhan sale art.
-const COLLECTORS_BANNER_ID = "cbb5db73-52ce-47e7-9aca-dd8bb37a5b1b";
+// The Collector's Edition banner is pinned second in code, so any admin banner row that
+// points at the same collection is skipped rather than shown twice.
+const COLLECTORS_CATEGORY = "Collector's Edition";
+const COLLECTORS_HREF = `/shop?category=${encodeURIComponent(COLLECTORS_CATEGORY)}`;
 
 // Trust stats shown under the hero copy (inline on desktop) and as a bordered,
 // icon-led strip below the banner image on mobile — see the boxed stats block
@@ -68,6 +69,15 @@ const christmasSlide: Slide = {
   cta: { label: "Shop Now", to: "/shop" },
 };
 
+const collectorsSlide: Slide = {
+  image: bannerCollectorsPc,
+  eyebrow: "Three Stories. One Legacy of Fragrance.",
+  title: "The Collector's",
+  highlight: "Edition",
+  copy: "",
+  cta: { label: "Explore the Trilogy", to: COLLECTORS_HREF },
+};
+
 const winterSlide: Slide = {
   image: bannerWinterPc,
   eyebrow: "Winter Specials",
@@ -87,22 +97,13 @@ const comboSlide: Slide = {
 };
 
 // Seasonal slides pinned ahead of whatever the admin's banner table holds.
-const pinnedSlides: Slide[] = [christmasSlide, comboSlide, winterSlide];
+const pinnedSlides: Slide[] = [christmasSlide, collectorsSlide, comboSlide, winterSlide];
 
 const fallbackSlides: Slide[] = [
   // Live promo banners first, so the current offers are what loads.
   // (Sep 2026: replaced the Janmashtami set once that festival passed. The offers
   // themselves are unchanged — the artwork just no longer names a festival, so it does
   // not go stale the moment the date does.)
-  // HIDDEN (Oct 2026) — Collector's Edition promo; uncomment to bring it back.
-  // {
-  //   image: bannerCollectorsPc,
-  //   eyebrow: "Where Every Bottle Tells a Story",
-  //   title: "Collector's Edition",
-  //   highlight: "Buy 2 Get 1 Free",
-  //   copy: "Shabd, Kahani and Ehsaas — our 100ml Extrait de Parfum trilogy. Mix and match any three you love.",
-  //   cta: { label: "Shop Trilogy", to: "/product/shabd" },
-  // },
   // HIDDEN (Oct 2026) — Gift Set promo; uncomment to bring it back.
   // {
   //   image: bannerGiftSetPc,
@@ -137,6 +138,7 @@ type MobileSlide = { image: string; alt: string; cta: { label: string; to: strin
 
 const pinnedMobileSlides: MobileSlide[] = [
   { image: bannerChristmasMobile, alt: "Christmas Offer — on orders above ₹600 get a gift for just ₹1", fit: "cover", cta: { label: "Shop Now", to: "/shop" } },
+  { image: bannerCollectorsMobile, alt: "Collector's Edition trilogy — Buy 2 Get 1 Free", fit: "cover", cta: { label: "Shop Trilogy", to: COLLECTORS_HREF } },
   { image: bannerComboMobile, alt: "Trending Combo — Two Scents, One Signature: White Oud and Jannat Firdaus attars", fit: "cover", cta: { label: "Shop Attars", to: "/shop?category=Attar" } },
   { image: bannerWinterMobile, alt: "Winter Specials — Warm Notes for a Colder Season", fit: "cover", cta: { label: "Shop Winter Picks", to: WINTER_SPECIALS_HREF } },
 ];
@@ -145,7 +147,6 @@ const fallbackMobileSlides: MobileSlide[] = [
   // Shot at 9:16, exactly this carousel's aspect, so object-cover shows them edge to
   // edge with nothing cropped — the offer headline and price sit near the top of the
   // artwork, which is precisely what a shorter frame used to cut off.
-  // HIDDEN (Oct 2026) { image: bannerCollectorsMobile, alt: "Collector's Edition trilogy — Buy 2 Get 1 Free", fit: "cover", cta: { label: "Shop Trilogy", to: "/product/shabd" } },
   // HIDDEN (Oct 2026) { image: bannerGiftSetMobile, alt: "Perfume Gift Set Special — Pack of 4 or Pack of 8, Buy 1 Get 1 Free at ₹999", fit: "cover", cta: { label: "Shop Gift Sets", to: "/shop?category=Gift Set" } },
   // Older brand banners are 4:5. In a 9:16 frame object-cover would slice ~30% off each
   { image: mobileBannerCelebrity, alt: "Celebrity — Made to Be Remembered", fit: "contain", cta: { label: "Shop Celebrity", to: "/product/celebrity" } },
@@ -157,10 +158,11 @@ export function HeroCarousel() {
   // Banners created in the admin replace the compiled slides wholesale. Until one
   // exists the list above renders, so an empty table can't blank the homepage hero.
   const { banners } = useCatalog();
+  const adminBanners = banners.filter((b) => !b.ctaHref?.includes(COLLECTORS_CATEGORY));
   // The Christmas slide is pinned first in code. Live banners used to replace the whole list
   // once the catalogue loaded, so the slide flashed from the static first paint and vanished.
   const slides: Slide[] = banners.length
-    ? [...pinnedSlides, ...banners.map((b) => ({
+    ? [...pinnedSlides, ...adminBanners.map((b) => ({
         image: b.image,
         eyebrow: b.eyebrow ?? "",
         title: b.headline ?? "",
@@ -175,12 +177,10 @@ export function HeroCarousel() {
   // and the CTA carry over — the eyebrow/headline/subtext fields are desktop-only.
   // A banner with no mobile artwork is skipped on phones: its wide desktop image crops to
   // a bare bottle in the 9:16 frame. It still shows on desktop.
-  const liveMobileSlides: MobileSlide[] = banners
+  const liveMobileSlides: MobileSlide[] = adminBanners
     .filter((b) => b.mobileImage)
     .map((b) => ({
-      // The Raksha Bandhan art stored on this row is out of season; use the current
-      // Collector's Edition artwork until the row is updated in the admin.
-      image: b.id === COLLECTORS_BANNER_ID ? bannerCollectorsMobile : b.mobileImage!,
+      image: b.mobileImage!,
       alt: b.headline ?? "Itrawala",
       fit: b.mobileFit,
       cta: { label: b.ctaLabel ?? "Shop Now", to: b.ctaHref ?? "/shop" },
@@ -282,7 +282,10 @@ export function HeroCarousel() {
               />
               {/* Just enough of a bottom scrim to keep the button legible over the photo. */}
               <div className="absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-t from-background/85 via-background/35 to-transparent -z-10" />
-              <Button asChild variant="outline-gold" size="lg">
+              {/* Tapping anywhere on the banner opens its page. Skipped by keyboard and screen
+                  readers, which already have the button below. Embla cancels the click after a swipe. */}
+              <Link to={s.cta.to} className="absolute inset-0" tabIndex={-1} aria-hidden="true" />
+              <Button asChild variant="outline-gold" size="lg" className="relative">
                 {/* Off-screen slides are aria-hidden, so their link must not be tabbable. */}
                 <Link to={s.cta.to} tabIndex={mSelected === i ? 0 : -1}>{s.cta.label} →</Link>
               </Button>
@@ -314,7 +317,7 @@ export function HeroCarousel() {
       aria-roledescription="carousel"
       aria-label="Featured collections"
     >
-      <div className="absolute inset-0 -z-10" ref={emblaRef}>
+      <div className="absolute inset-0 z-0" ref={emblaRef}>
         <div className="flex h-full">
           {slides.map((s, i) => (
             <div key={s.title} className="relative flex-[0_0_100%] h-full" aria-hidden={selected !== i}>
@@ -327,12 +330,13 @@ export function HeroCarousel() {
               />
               <div className="absolute inset-0 bg-gradient-to-r from-background via-background/60 to-transparent" />
               <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/20 lg:from-background lg:via-transparent lg:to-transparent" />
+              <Link to={s.cta.to} className="absolute inset-0" tabIndex={-1} aria-hidden="true" />
             </div>
           ))}
         </div>
       </div>
 
-      <div className="container relative grid lg:grid-cols-2 gap-10 items-center py-6 lg:py-20">
+      <div className="container relative z-[1] pointer-events-none grid lg:grid-cols-2 gap-10 items-center py-6 lg:py-20">
         <AnimatePresence mode="wait">
           <motion.div
             key={selected}
@@ -349,10 +353,12 @@ export function HeroCarousel() {
               <span className="block italic font-serif text-gold mt-2">{current.highlight}</span>
             </h1>
             <span className="h-px w-12 bg-primary block" />
-            <p className="text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed max-w-md">
-              {current.copy}
-            </p>
-            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4">
+            {current.copy && (
+              <p className="text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed max-w-md">
+                {current.copy}
+              </p>
+            )}
+            <div className="pointer-events-auto w-fit flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4">
               <Button asChild variant="luxury" size="lg" className="w-full sm:w-auto sm:h-12 sm:px-8 sm:text-base"><Link to={current.cta.to}>{current.cta.label}</Link></Button>
               <Button asChild variant="outline-gold" size="lg" className="w-full sm:w-auto sm:h-12 sm:px-8 sm:text-base"><Link to="/shop">View All Fragrances</Link></Button>
             </div>
