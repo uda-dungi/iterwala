@@ -451,18 +451,8 @@ export default function Checkout() {
               <p className="text-[11px] text-destructive">{couponBlocked}</p>
             )}
           </div>
-          <Button type="submit" variant="luxury" size="xl" className="w-full" disabled={submitting || codSubmitting}>
-            {submitting ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Lock className="w-4 h-4 mr-2" />}
-            {submitting ? "Redirecting to PayU…" : `Pay ${formatINR(total)} via PayU`}
-          </Button>
-          <p className="text-[11px] text-muted-foreground text-center -mt-1">
-            UPI, Cards, Netbanking & Wallets accepted
-          </p>
-          <div className="flex items-center gap-3" role="separator" aria-label="or">
-            <div className="h-px flex-1 bg-border" />
-            <span className="text-[10px] tracking-luxe uppercase text-muted-foreground shrink-0">— Or —</span>
-            <div className="h-px flex-1 bg-border" />
-          </div>
+          {/* Cash on Delivery comes first: new customers are wary of paying up front,
+              so COD is the primary option and PayU the alternative. */}
           {/* Only the Cash on Delivery total (button below) includes this fee — the
               shared Order Summary total above is what PayU actually charges. */}
           <div className="flex justify-between text-xs text-muted-foreground">
@@ -470,7 +460,7 @@ export default function Checkout() {
           </div>
           <Button
             type="button"
-            variant="outline-gold"
+            variant="luxury"
             size="xl"
             className="w-full h-auto py-3 whitespace-normal tracking-normal text-[10px] sm:text-xs px-3 sm:px-6 gap-1.5"
             disabled={submitting || codSubmitting}
@@ -481,6 +471,18 @@ export default function Checkout() {
           </Button>
           <p className="text-[11px] text-muted-foreground text-center -mt-1">
             Pay when your order arrives at your doorstep
+          </p>
+          <div className="flex items-center gap-3" role="separator" aria-label="or">
+            <div className="h-px flex-1 bg-border" />
+            <span className="text-[10px] tracking-luxe uppercase text-muted-foreground shrink-0">— Or —</span>
+            <div className="h-px flex-1 bg-border" />
+          </div>
+          <Button type="submit" variant="outline-gold" size="xl" className="w-full" disabled={submitting || codSubmitting}>
+            {submitting ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Lock className="w-4 h-4 mr-2" />}
+            {submitting ? "Redirecting to PayU…" : `Pay ${formatINR(total)} via PayU`}
+          </Button>
+          <p className="text-[11px] text-muted-foreground text-center -mt-1">
+            UPI, Cards, Netbanking & Wallets accepted
           </p>
           <div className="grid grid-cols-3 gap-2 pt-4 border-t border-border text-center">
             <Mini Icon={ShieldCheck} t="Secure" />
